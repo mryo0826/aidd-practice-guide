@@ -69,7 +69,11 @@ subject: 変更内容の要約（日本語可、50文字以内）
 
 ### 1.3 コードレビュー Skill
 
-> 📌 **例の名前は `codereview`（ハイフン無し）にしてある。** Claude Code に同梱の `/code-review` と同じ名前の Skill は、同梱の物を置き換える為（「a project or personal skill named `code-review` runs in place of the bundled one, and the `/review` alias keeps running the bundled review」——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認）。同梱の物は全てのプランで使え、`CLAUDE.md` に従う——自分で作る前に、それで足りるかを試す。⚠️ 名前を変えても、普通の言葉で「レビューして」と頼むと、同梱の物とこの Skill のどちらが走るかは決まらない見込み `[Assumption]`（測っていない——公式の文書が書くのは、頼むと Claude が同梱の物を走らせ得る所まで。`BACKLOG.md` 項目 `BQ` の論点2）。同梱の物を人間が打った時だけにするなら、設定の `skillOverrides` で `"code-review": "user-invocable-only"` にする。
+> 📌 **例の名前は `codereview`（ハイフン無し）にしてある。**
+>
+> - **理由:** Claude Code に同梱の `/code-review` と同じ名前の Skill は、同梱の物を置き換える（「a project or personal skill named `code-review` runs in place of the bundled one, and the `/review` alias keeps running the bundled review」——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認）。
+> - **先に試す:** 同梱の物は全てのプランで使え、`CLAUDE.md` に従う。自分で作る前に、それで足りるかを試す。
+> - ⚠️ **残る事 `[Assumption]`:** 名前を変えても、普通の言葉で「レビューして」と頼むと、どちらが走るかは決まらない見込み（`BACKLOG.md` 項目 `BQ` の論点2）。同梱の物を人間が打った時だけにするなら、設定の `skillOverrides` で `"code-review": "user-invocable-only"` にする。
 
 ```markdown
 ---
@@ -220,7 +224,7 @@ description: Spec Kitの仕様駆動開発ワークフローを実行する。�
 - 指摘が無い場合も「指摘なし」の一言で終えず、見た範囲と、指摘が出なかった観点を書く
 ```
 
-> 📌 「レビュー対象」と観点3は、ファイル名を書けば AI が自分で読む（`@` 参照は要らない）。
+> 📌 「レビュー対象」と観点3は、ファイル名だけを書けば良い（`01_ai-driven-dev-strategy.md` セクション2 の段階1）。
 
 **裁定テンプレート（初稿を書いたモデルに戻した直後）:**
 
@@ -334,7 +338,7 @@ docs/specs/validation/input-rule-change.md
 - 既存テストが壊れないことを確認してから変更を進める
 ```
 
-> 📌 仕様書は、ファイル名を書けば AI が自分で読む。
+> 📌 仕様書は、ファイル名だけを書けば良い（`01_ai-driven-dev-strategy.md` セクション2 の段階1）。
 
 ### 2.3 最初に設定すべきメモリ
 
@@ -359,8 +363,6 @@ docs/specs/validation/input-rule-change.md
 - 主要アーキテクチャ（認証方式、API設計等）
 - AIに理解させたい中心ファイル
 ```
-
-> ⚠️ 「行動原則」の lint とテストの行は、lint・テストが在るプロジェクトの例である。無いなら、実行出来る検証の手段に置き換える——実行対象の無い規約は、黙って空振りする。
 
 > 理論的な背景（Constitution との重複回避パターン等）は `04_spec-kit-integration.md` のセクション5 を参照。
 
