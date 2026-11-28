@@ -29,7 +29,7 @@
 | 用語 | 意味 | 使用例 |
 |------|------|--------|
 | **Phase** | 局所スコープ内の順序付き工程ラベル（文脈ごとに独立） | 導入戦略の Phase 1〜4（§4.1）、既存コードベースTDD の Phase 0〜3（§5） |
-| **Spec Kitフェーズ** | Spec Kit内部の4工程（`04` §4 のコマンドの表のうち、`/speckit-specify`・`plan`・`tasks`・`implement` に当たる。`04` §4 の流れには、この4工程の間と後に `clarify`・`analyze`・`converge` 等が入る） | Specify → Plan → Tasks → Implement |
+| **Spec Kitフェーズ** | Spec Kit内部の4工程（`04` §4 のコマンドの表のうち、`/speckit-specify`・`plan`・`tasks`・`implement` に当たる。`04` §4 の流れには、この4工程の前・間・後に `constitution`・`clarify`・`analyze`・`converge` 等が入る） | Specify → Plan → Tasks → Implement |
 
 - `Phase` は**局所スコープ内の順序付き工程ラベル**で、複数の文脈で独立に使う：`1` 導入戦略（`01` §4.1 の Phase 1〜4）`2` 既存コードベースTDD（`01` §5 の Phase 0〜3）。**スコープを跨いで同じ番号を同一視しない**（各文脈で番号は独立に数える）
 - Spec Kit の4工程を指すときは「Spec Kitフェーズ」または「Spec Kitの〇〇フェーズ」と記載し、`Phase` と混同しない
@@ -85,7 +85,7 @@
 | モード | 特性 | 最適な場面 |
 |--------|------|-----------|
 | **Manual モード**（設定値は `default`） | 読み取りは承認無しで行い、ファイルの編集とコマンドの実行はその都度承認を求める | 実装、リファクタリング、バグ修正 |
-| **auto mode** | 分類器（別のモデル）が人間の代わりに操作を審査する。分類器が通した操作は承認無しで進み、止めた操作は通知される（続けて止めると、承認を求める形に戻る）。Claude Code v2.1.283 以降の、組み込みの開始モード（それより前の版では Pro・Max・Ultra・Team のプランだけ。Claude Code の公式の文書 [permission modes](https://code.claude.com/docs/en/permission-modes.md) で確かめた・2026-11-28）。外に出る直前の人間の検査（セクション3.7）が出る保証が無い為、本ガイドでは既定にしない（`setup-claude-code.md` の手順 1-4） | — |
+| **auto mode** | 分類器（別のモデル）が人間の代わりに操作を審査する。分類器が通した操作は承認無しで進み、止めた操作は通知される（続けて止めると、承認を求める形に戻る）。Claude Code v2.1.283 以降の、組み込みの開始モード（v2.1.228 から v2.1.282 まで——ネイティブの Windows は v2.1.233 から——は Pro・Max・Ultra・Team のプランだけで、それより前の版の既定は Manual。Claude Code の公式の文書 [permission modes](https://code.claude.com/docs/en/permission-modes.md) で確かめた・2026-11-28）。外に出る直前の人間の検査（セクション3.7）が出る保証が無い為、本ガイドでは既定にしない（`setup-claude-code.md` の手順 1-4） | — |
 | **plan mode** | ソースは編集せず、読み取りと探索の為のコマンド実行の範囲で、設計や方針を協議して計画を書く（`Shift+Tab` で切替） | アーキテクチャ検討、大規模変更の計画、調査・質問 |
 
 ### モード切り替えの判断基準
@@ -542,7 +542,7 @@ Check Action によって**入口**（再開手順）は仕組み化された。
 ### 4.2 最初に作るべきSkills
 
 1. **コミットメッセージ生成** — 即効性が高く、効果を実感しやすい（著者の使用感——測っていない `[Assumption]`）
-2. **コードレビュー** — チーム規約を反映した自動レビュー（📌 Claude Code には同梱の `/code-review` が在り、`CLAUDE.md` に従う——自分で作る前に、それで足りるかを試す。同じ名前で作ると置き換わる——`05_templates-and-patterns.md` セクション1.3 の注意）
+2. **コードレビュー** — チーム規約を反映した自動レビュー（📌 Claude Code には同梱の `/code-review` が在り、`CLAUDE.md` に従う——自分で作る前に、それで足りるかを試す。作るなら、同梱の物と違う名前にする——`05_templates-and-patterns.md` セクション1.3 の例は `codereview`）
 3. **ドキュメント生成** — API仕様書やREADMEの雛形作成
 
 <!-- BRAINSTORM: プロジェクト種別ごとの導入優先度を検討したい -->

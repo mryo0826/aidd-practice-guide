@@ -57,7 +57,7 @@ clone すると、リポジトリルートの `CLAUDE.md`（プロジェクト�
 
 ### 1-4. 権限モードを Manual にする
 
-> **⚠️ Claude Code v2.1.283 以降、端末と VS Code の対話のセッションは、既定で auto mode から始まる**（それより前の版では Pro・Max・Ultra・Team のプランだけ。Claude Code の公式の文書 [permission modes](https://code.claude.com/docs/en/permission-modes.md) で確かめた・2026-11-28）。auto mode では、人間の代わりに分類器（別のモデル）が操作を審査するので、本ガイドが前提にする「外に出る直前の人間の検査」（commit / push の承認）が出る保証が無い。
+> **⚠️ Claude Code v2.1.283 以降、端末と VS Code の対話のセッションは、既定で auto mode から始まる**（v2.1.228 から v2.1.282 まで——ネイティブの Windows は v2.1.233 から——は Pro・Max・Ultra・Team のプランだけで、それより前の版の既定は Manual。Claude Code の公式の文書 [permission modes](https://code.claude.com/docs/en/permission-modes.md) で確かめた・2026-11-28）。auto mode では、人間の代わりに分類器（別のモデル）が操作を審査するので、本ガイドが前提にする「外に出る直前の人間の検査」（commit / push の承認）が出る保証が無い。
 
 `~/.claude/settings.json` の `permissions` に、Manual（設定値は `default`）を置く:
 

@@ -69,11 +69,11 @@ subject: 変更内容の要約（日本語可、50文字以内）
 
 ### 1.3 コードレビュー Skill
 
-> ⚠️ **この例の `name: code-review` のまま `.claude/skills/code-review/` に置くと、Claude Code に同梱の `/code-review` を置き換える**（「a project or personal skill named `code-review` runs in place of the bundled one」——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認）。同梱の物は全てのプランで使え、`CLAUDE.md` に従う。⇒ 先に同梱の物で足りるかを試し、自分で作るなら、置き換えるのか、別の名前にするのかを決めてから置く。
+> 📌 **例の名前は `codereview`（ハイフン無し）にしてある。** Claude Code に同梱の `/code-review` と同じ名前の Skill は、同梱の物を置き換える為（「a project or personal skill named `code-review` runs in place of the bundled one, and the `/review` alias keeps running the bundled review」——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認）。同梱の物は全てのプランで使え、`CLAUDE.md` に従う——自分で作る前に、それで足りるかを試す。
 
 ```markdown
 ---
-name: code-review
+name: codereview
 description: コード品質・セキュリティ・保守性をチーム基準でレビューする。PRレビューやコード変更の確認時に使用。
 ---
 
@@ -266,7 +266,7 @@ project-root/
     └── skills/
         ├── commit-message/
         │   └── SKILL.md
-        ├── code-review/
+        ├── codereview/
         │   ├── SKILL.md
         │   └── STANDARDS.md
         └── doc-generator/
@@ -345,7 +345,7 @@ docs/specs/validation/input-rule-change.md（ファイル名を書けば、AI �
 - commit と push は分けて、それぞれの直前に人間の承認を取る（`01_ai-driven-dev-strategy.md` §3.7）
 
 ## 行動原則
-- 変更を完了とする前に、linterエラーの確認とテスト実行で検証する（lint・テストが在るプロジェクトの例。無いなら、実行できる検証の手段に置き換える——実行対象の無い規約は、黙って空振りする）
+- 変更を完了とする前に、linterエラーの確認とテスト実行で検証する（lint・テストが在るプロジェクトの例。無いなら、実行出来る検証の手段に置き換える——実行対象の無い規約は、黙って空振りする）
 - 情報が揃っている作業でユーザーに確認を求めない。判断に迷う場合のみ聞く
 - 方針に迷いが生じたら実装を止め、人間と方針を決め直す（ツールの計画のモード——Claude Code の plan mode 等——はその手段の1つ）
 
@@ -392,7 +392,7 @@ my-claude-skills/
 ├── README.md
 ├── general/                     # 汎用Skills
 │   ├── commit-message/
-│   └── code-review/
+│   └── codereview/
 ├── web/                         # Web開発向けSkills
 │   ├── react-component/
 │   └── api-endpoint/
