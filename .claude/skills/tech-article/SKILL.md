@@ -1,13 +1,13 @@
 ---
 name: tech-article
-description: このガイドを題材にした、Markdown で書く技術記事（Zenn・Qiita・dev.to 等）の構成壁打ちと overclaim レビュー。誇大表現・裏取り無き「実証」主張・絶対語を確度ラベルで検出して格下げする。要件・仕様（requirements-review）や実装コード（code-review）は対象外。
+description: Markdown で書く技術記事（Zenn・Qiita・dev.to 等）の構成壁打ちと overclaim レビュー。誇大表現・裏取り無き「実証」主張・絶対語を確度ラベルで検出して格下げする。要件・仕様（requirements-review）や実装コード（Claude Code に同梱の /code-review）は対象外。
 ---
 
 # 技術記事（Markdown・Zenn・Qiita 等）の構成壁打ち・overclaim レビュー
 
 技術記事を「主張の集合」として扱い、各主張を **falsify 可能な粒度＋裏取り境界** で固める。
 記事の価値は網羅ではなく、**書き手の判断（メタ認知・クリティカルシンキング）が読み取れること**に置く（このガイドの立脚点の自己適用）。
-**要件・仕様（WHAT）の壁打ちは対象外**（それは `requirements-review`）、**実装・コードのレビューも対象外**（それは `code-review`）。
+**要件・仕様（WHAT）の壁打ちは対象外**（それは `requirements-review`）、**実装・コードのレビューも対象外**（それは Claude Code に同梱の `/code-review`）。
 
 ## 前提思想
 

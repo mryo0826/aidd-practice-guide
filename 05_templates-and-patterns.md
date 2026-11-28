@@ -69,6 +69,8 @@ subject: 変更内容の要約（日本語可、50文字以内）
 
 ### 1.3 コードレビュー Skill
 
+> ⚠️ **この例の `name: code-review` のまま `.claude/skills/code-review/` に置くと、Claude Code に同梱の `/code-review` を置き換える**（「a project or personal skill named `code-review` runs in place of the bundled one」——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認）。同梱の物は全てのプランで使え、`CLAUDE.md` に従う。⇒ 先に同梱の物で足りるかを試し、自分で作るなら、置き換えるのか、別の名前にするのかを決めてから置く。
+
 ```markdown
 ---
 name: code-review
@@ -207,7 +209,7 @@ description: Spec Kitの仕様駆動開発ワークフローを実行する。�
 ### レビュー観点
 1. 論理的な矛盾・抜け漏れはないか
 2. 抽象的すぎて、実際の運用や次の行動に落とせない箇所はないか
-3. 他ファイルとの整合性（必要なら @別ファイル.md も参照）
+3. 他ファイルとの整合性（必要なら、照らすファイルの名前も伝えて読ませる）
 4. 不必要に複雑化している箇所はないか
 
 ### 出力形式
@@ -218,7 +220,7 @@ description: Spec Kitの仕様駆動開発ワークフローを実行する。�
 - 指摘が無い場合も「指摘なし」の一言で終えず、見た範囲と、指摘が出なかった観点を書く
 ```
 
-**裁定テンプレート（Opusに戻した直後）:**
+**裁定テンプレート（初稿を書いたモデルに戻した直後）:**
 
 ```markdown
 ## 裁定依頼
@@ -343,7 +345,7 @@ docs/specs/validation/input-rule-change.md（ファイル名を書けば、AI �
 - commit と push は分けて、それぞれの直前に人間の承認を取る（`01_ai-driven-dev-strategy.md` §3.7）
 
 ## 行動原則
-- 変更を完了とする前に、linterエラーの確認とテスト実行で検証する
+- 変更を完了とする前に、linterエラーの確認とテスト実行で検証する（lint・テストが在るプロジェクトの例。無いなら、実行できる検証の手段に置き換える——実行対象の無い規約は、黙って空振りする）
 - 情報が揃っている作業でユーザーに確認を求めない。判断に迷う場合のみ聞く
 - 方針に迷いが生じたら実装を止め、人間と方針を決め直す（ツールの計画のモード——Claude Code の plan mode 等——はその手段の1つ）
 
@@ -409,6 +411,8 @@ my-claude-skills/
 - [ ] `~/.claude/CLAUDE.md`（ユーザーメモリ）に個人共通の作業原則を設定
 - [ ] タスク固有の短命コンテキストファイルのライフサイクル（タスク開始時に作成 → PR作成前に削除）をチームで共有
 - [ ] 最初のSkill（コミットメッセージ or コードレビュー）を作成
+- [ ] 権限モードを、外に出る直前（commit・push 等）に人間の確認が出る物にする（`setup-claude-code.md` の手順 1-4）
+- [ ] 検査の Skill（`.claude/skills/review-before-*`）を写すなら、中の参照（`CLAUDE.md`・`01`・`docs/design-decisions.md` の節の名前）を、自分の置き場所に書き換える
 - [ ] チームメンバーに `.claude/` の使い方を共有
 - [ ] 壁打ち用のMarkdown構成を決定
 - [ ] モデル選択の方針をチームで合意

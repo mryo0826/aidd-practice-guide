@@ -57,7 +57,7 @@ clone すると、リポジトリルートの `CLAUDE.md`（プロジェクト�
 
 ### 1-4. 権限モードを Manual にする
 
-> **⚠️ Claude Code v2.1.283 以降、端末と VS Code の対話のセッションは、既定で auto mode から始まる。** auto mode では、人間の代わりに分類器（別のモデル）が操作を審査するので、本ガイドが前提にする「外に出る直前の人間の検査」（commit / push の承認）が出る保証が無い。
+> **⚠️ Claude Code v2.1.283 以降、端末と VS Code の対話のセッションは、既定で auto mode から始まる**（それより前の版では Pro・Max・Ultra・Team のプランだけ。Claude Code の公式の文書 [permission modes](https://code.claude.com/docs/en/permission-modes.md) で確かめた・2026-11-28）。auto mode では、人間の代わりに分類器（別のモデル）が操作を審査するので、本ガイドが前提にする「外に出る直前の人間の検査」（commit / push の承認）が出る保証が無い。
 
 `~/.claude/settings.json` の `permissions` に、Manual（設定値は `default`）を置く:
 
@@ -93,7 +93,7 @@ clone すると、リポジトリルートの `CLAUDE.md`（プロジェクト�
 ### 4. 個人用 Skill を配置する（任意）
 
 `~/.claude/skills/<skill-name>/SKILL.md` に個人用 Skill を配置する。
-そのリポジトリ（または手元のバックアップ）から再配置する。現時点では手動コピーで十分。
+自分で決めた置き場所（自分のリポジトリか、手元のバックアップ）から再配置する。現時点では手動コピーで十分。
 
 プロジェクト固有の Skill は、このリポジトリの `.claude/skills/` に置けば clone だけで共有される。
 

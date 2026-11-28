@@ -6,7 +6,7 @@ description: 要件・仕様（作るものの状態＝WHAT）の壁打ちとレ
 # 要件・仕様（WHAT）の壁打ち・レビュー
 
 開発の前段「何を作るか（WHAT）」を、falsify 可能な粒度＋受入基準（AC）付きで固める。
-**実装・コード・アーキテクチャ実装のレビューは対象外**（それは `code-review`）。
+**実装・コード・アーキテクチャ実装のレビューは対象外**（それは Claude Code に同梱の `/code-review`——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認。本リポジトリの `.claude/skills/` には無い）。
 
 ## 前提思想
 
