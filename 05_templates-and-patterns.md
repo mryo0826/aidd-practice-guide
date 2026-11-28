@@ -69,7 +69,7 @@ subject: 変更内容の要約（日本語可、50文字以内）
 
 ### 1.3 コードレビュー Skill
 
-> 📌 **例の名前は `codereview`（ハイフン無し）にしてある。** Claude Code に同梱の `/code-review` と同じ名前の Skill は、同梱の物を置き換える為（「a project or personal skill named `code-review` runs in place of the bundled one, and the `/review` alias keeps running the bundled review」——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認）。同梱の物は全てのプランで使え、`CLAUDE.md` に従う——自分で作る前に、それで足りるかを試す。
+> 📌 **例の名前は `codereview`（ハイフン無し）にしてある。** Claude Code に同梱の `/code-review` と同じ名前の Skill は、同梱の物を置き換える為（「a project or personal skill named `code-review` runs in place of the bundled one, and the `/review` alias keeps running the bundled review」——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認）。同梱の物は全てのプランで使え、`CLAUDE.md` に従う——自分で作る前に、それで足りるかを試す。⚠️ 名前を変えても、普通の言葉で「レビューして」と頼むと、同梱の物とこの Skill のどちらが走るかは決まらない（同梱の物は、頼まれると Claude が自分から始め得る——同じ公式の文書）。同梱の物を人間が打った時だけにするなら、設定の `skillOverrides` で `"code-review": "user-invocable-only"` にする。
 
 ```markdown
 ---
@@ -209,7 +209,7 @@ description: Spec Kitの仕様駆動開発ワークフローを実行する。�
 ### レビュー観点
 1. 論理的な矛盾・抜け漏れはないか
 2. 抽象的すぎて、実際の運用や次の行動に落とせない箇所はないか
-3. 他ファイルとの整合性（必要なら、照らすファイルの名前も伝えて読ませる）
+3. 他ファイルとの整合性（[照らすファイル名] も読んで照らす）
 4. 不必要に複雑化している箇所はないか
 
 ### 出力形式
@@ -345,7 +345,7 @@ docs/specs/validation/input-rule-change.md（ファイル名を書けば、AI �
 - commit と push は分けて、それぞれの直前に人間の承認を取る（`01_ai-driven-dev-strategy.md` §3.7）
 
 ## 行動原則
-- 変更を完了とする前に、linterエラーの確認とテスト実行で検証する（lint・テストが在るプロジェクトの例。無いなら、実行出来る検証の手段に置き換える——実行対象の無い規約は、黙って空振りする）
+- 変更を完了とする前に、linterエラーの確認とテスト実行で検証する
 - 情報が揃っている作業でユーザーに確認を求めない。判断に迷う場合のみ聞く
 - 方針に迷いが生じたら実装を止め、人間と方針を決め直す（ツールの計画のモード——Claude Code の plan mode 等——はその手段の1つ）
 
@@ -355,6 +355,8 @@ docs/specs/validation/input-rule-change.md（ファイル名を書けば、AI �
 - 主要アーキテクチャ（認証方式、API設計等）
 - AIに理解させたい中心ファイル
 ```
+
+> ⚠️ 「行動原則」の lint とテストの行は、lint・テストが在るプロジェクトの例である。無いなら、実行出来る検証の手段に置き換える——実行対象の無い規約は、黙って空振りする。
 
 > 理論的な背景（Constitution との重複回避パターン等）は `04_spec-kit-integration.md` のセクション5 を参照。
 
@@ -410,7 +412,7 @@ my-claude-skills/
 - [ ] `CLAUDE.md` にチーム共通ルール（応答言語、commit と push の承認等）とプロジェクト文脈（技術スタック、ディレクトリ構成、主要アーキテクチャ）を記述
 - [ ] `~/.claude/CLAUDE.md`（ユーザーメモリ）に個人共通の作業原則を設定
 - [ ] タスク固有の短命コンテキストファイルのライフサイクル（タスク開始時に作成 → PR作成前に削除）をチームで共有
-- [ ] 最初のSkill（コミットメッセージ or コードレビュー）を作成
+- [ ] 最初のSkill（コミットメッセージ or コードレビュー——コードレビューは、先に同梱の `/code-review` で足りるかを試す。セクション1.3）を作成
 - [ ] 権限モードを、外に出る直前（commit・push 等）に人間の確認が出る物にする（`setup-claude-code.md` の手順 1-4）
 - [ ] 検査の Skill（`.claude/skills/review-before-*`）を写すなら、中の参照（`CLAUDE.md`・`01`・`docs/design-decisions.md` の節の名前）を、自分の置き場所に書き換える
 - [ ] チームメンバーに `.claude/` の使い方を共有

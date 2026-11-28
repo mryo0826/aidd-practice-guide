@@ -57,7 +57,7 @@ clone すると、リポジトリルートの `CLAUDE.md`（プロジェクト�
 
 ### 1-4. 権限モードを Manual にする
 
-> **⚠️ Claude Code v2.1.283 以降、端末と VS Code の対話のセッションは、既定で auto mode から始まる**（v2.1.228 から v2.1.282 まで——ネイティブの Windows は v2.1.233 から——は Pro・Max・Ultra・Team のプランだけで、それより前の版の既定は Manual。Claude Code の公式の文書 [permission modes](https://code.claude.com/docs/en/permission-modes.md) で確かめた・2026-11-28）。auto mode では、人間の代わりに分類器（別のモデル）が操作を審査するので、本ガイドが前提にする「外に出る直前の人間の検査」（commit / push の承認）が出る保証が無い。
+> **⚠️ Claude Code v2.1.283 以降、端末と VS Code の対話のセッションは、既定で auto mode から始まる**（auto mode から始まるのは、v2.1.228 から v2.1.282 まで——ネイティブの Windows は v2.1.233 から——では、feature flag を取るセッションで Pro・Max・Ultra・Team のプランだけ。それより前の版の既定は Manual。HIPAA の構成の組織等の例外が有る。Claude Code の公式の文書 [permission modes](https://code.claude.com/docs/en/permission-modes.md) で確かめた・2026-11-28）。auto mode では、人間の代わりに分類器（別のモデル）が操作を審査するので、本ガイドが前提にする「外に出る直前の人間の検査」（commit / push の承認）が出る保証が無い。
 
 `~/.claude/settings.json` の `permissions` に、Manual（設定値は `default`）を置く:
 
@@ -71,7 +71,7 @@ clone すると、リポジトリルートの `CLAUDE.md`（プロジェクト�
 
 - 既に `~/.claude/settings.json` が在るなら、ファイルを置き換えず、`permissions` の中に `"defaultMode": "default"` の1行を足す（`permissions` が無ければ、その塊ごと足す）。
 - **VS Code 拡張では、この設定より先に効くものが2つある**——拡張のユーザー設定 `claudeCode.initialPermissionMode` と、モードの表示から最後に選んだモード。⇒ **新しい会話を Manual で始める事を固定するなら、`claudeCode.initialPermissionMode` にも `default` を置く。**
-- auto 以外の `defaultMode` を置くと、Pro・Max・Team のプランでは「auto に変えるか」を一度だけ聞かれる。**変えずに残す。**
+- auto 以外の `defaultMode` を置くと、Pro・Max・Ultra・Team のプランと、feature flag を取らないセッションでは「auto に変えるか」を一度だけ聞かれる。**変えずに残す。**
 - Bash の承認の問いには「Yes, and switch to auto mode」という選択肢が出る事がある。**選ぶとセッションが auto mode に移る。**
 - 詳しくは公式の[権限モードの頁](https://code.claude.com/docs/en/permission-modes)。
 

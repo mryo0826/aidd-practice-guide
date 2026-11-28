@@ -121,7 +121,7 @@
 - プロジェクト固有の要件・数値・納期は Skill に埋め込まず、context ファイル側に置く（`03_agent-skills-knowhow.md` セクション2 の methodology/content 分離）。
 - Skill 自身に、機能したかを判定できる受入基準（AC）を持たせる（`05_templates-and-patterns.md` セクション1.1 のテンプレートの AC 節）。「良いレビューをする」は falsify 不能なので AC にしない。
 - Skill 設計の一般則は `03_agent-skills-knowhow.md`、確度ラベルは `01_ai-driven-dev-strategy.md` セクション2、ドキュメント記述規約は `02_mcp-and-tools-ecosystem.md` セクション6 を参照。
-- **本方法論の Skill の実物は `.claude/skills/requirements-review/`**（AC1〜AC4 を持つ。description も実物を見る——例をここに写すと、実物を直した時に食い違っても気付けない）。
+- **本方法論の Skill の実物は `.claude/skills/requirements-review/`**（AC を持つ——数は実物の「この Skill の受入基準」の節を見る。description も実物を見る——例をここに写すと、実物を直した時に食い違っても気付けない。`05` に転記するなら、写しではなく実物への参照にする——下の BRAINSTORM）。
 
 <!-- BRAINSTORM: WHAT壁打ち用Skillの実物（.claude/skills/requirements-review/）を、05_templates-and-patterns.md にテンプレートとして転記したい -->
 <!-- BRAINSTORM: 受入基準（AC）の良い例・悪い例の事例集を蓄積したい -->

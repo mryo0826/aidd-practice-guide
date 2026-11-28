@@ -7,7 +7,7 @@ description: Markdown で書く技術記事（Zenn・Qiita・dev.to 等）の構
 
 技術記事を「主張の集合」として扱い、各主張を **falsify 可能な粒度＋裏取り境界** で固める。
 記事の価値は網羅ではなく、**書き手の判断（メタ認知・クリティカルシンキング）が読み取れること**に置く（このガイドの立脚点の自己適用）。
-**要件・仕様（WHAT）の壁打ちは対象外**（それは `requirements-review`）、**実装・コードのレビューも対象外**（それは Claude Code に同梱の `/code-review`）。
+**要件・仕様（WHAT）の壁打ちは対象外**（それは `requirements-review`）、**実装・コードのレビューも対象外**（それは Claude Code に同梱の `/code-review`——2026-11-28 に確認）。
 
 ## 前提思想
 
