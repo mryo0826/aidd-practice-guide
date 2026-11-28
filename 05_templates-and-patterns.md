@@ -69,7 +69,7 @@ subject: 変更内容の要約（日本語可、50文字以内）
 
 ### 1.3 コードレビュー Skill
 
-> 📌 **例の名前は `codereview`（ハイフン無し）にしてある。** Claude Code に同梱の `/code-review` と同じ名前の Skill は、同梱の物を置き換える為（「a project or personal skill named `code-review` runs in place of the bundled one, and the `/review` alias keeps running the bundled review」——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認）。同梱の物は全てのプランで使え、`CLAUDE.md` に従う——自分で作る前に、それで足りるかを試す。⚠️ 名前を変えても、普通の言葉で「レビューして」と頼むと、同梱の物とこの Skill のどちらが走るかは決まらない（同梱の物は、頼まれると Claude が自分から始め得る——同じ公式の文書）。同梱の物を人間が打った時だけにするなら、設定の `skillOverrides` で `"code-review": "user-invocable-only"` にする。
+> 📌 **例の名前は `codereview`（ハイフン無し）にしてある。** Claude Code に同梱の `/code-review` と同じ名前の Skill は、同梱の物を置き換える為（「a project or personal skill named `code-review` runs in place of the bundled one, and the `/review` alias keeps running the bundled review」——Claude Code の公式の文書 [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local.md)・2026-11-28 に確認）。同梱の物は全てのプランで使え、`CLAUDE.md` に従う——自分で作る前に、それで足りるかを試す。⚠️ 名前を変えても、普通の言葉で「レビューして」と頼むと、同梱の物とこの Skill のどちらが走るかは決まらない見込み `[Assumption]`（測っていない——公式の文書が書くのは、頼むと Claude が同梱の物を走らせ得る所まで。`BACKLOG.md` 項目 `BQ` の論点2）。同梱の物を人間が打った時だけにするなら、設定の `skillOverrides` で `"code-review": "user-invocable-only"` にする。
 
 ```markdown
 ---
@@ -199,7 +199,7 @@ description: Spec Kitの仕様駆動開発ワークフローを実行する。�
 - [1〜2文: 何をしていたか、なぜこの方針にしたか]
 
 ### レビュー対象
-- 対象ファイル.md（セクションX〜Y）——ファイル名を書けば、AI が自分で読む
+- [対象ファイル名]（セクションX〜Y）
 
 ### 重要な前提
 - 直前までの結論を正しいものとして追認しない
@@ -219,6 +219,8 @@ description: Spec Kitの仕様駆動開発ワークフローを実行する。�
 - 各指摘は「問題点 / 理由 / どう直すとよいか」を簡潔に示す
 - 指摘が無い場合も「指摘なし」の一言で終えず、見た範囲と、指摘が出なかった観点を書く
 ```
+
+> 📌 「レビュー対象」と観点3は、ファイル名を書けば AI が自分で読む（`@` 参照は要らない）。
 
 **裁定テンプレート（初稿を書いたモデルに戻した直後）:**
 
@@ -319,7 +321,7 @@ project-root/
 # 入力検証ルール変更タスク
 
 ## 仕様書
-docs/specs/validation/input-rule-change.md（ファイル名を書けば、AI が自分で読む）
+docs/specs/validation/input-rule-change.md
 
 ## 変更対象ファイル（今回のみ）
 - 検証ルールの正規表現定義 — ルール本体の変更
@@ -331,6 +333,8 @@ docs/specs/validation/input-rule-change.md（ファイル名を書けば、AI �
 ## 注意事項
 - 既存テストが壊れないことを確認してから変更を進める
 ```
+
+> 📌 仕様書は、ファイル名を書けば AI が自分で読む。
 
 ### 2.3 最初に設定すべきメモリ
 
@@ -345,7 +349,7 @@ docs/specs/validation/input-rule-change.md（ファイル名を書けば、AI �
 - commit と push は分けて、それぞれの直前に人間の承認を取る（`01_ai-driven-dev-strategy.md` §3.7）
 
 ## 行動原則
-- 変更を完了とする前に、linterエラーの確認とテスト実行で検証する
+- 変更を完了とする前に、（lint・テストが在れば）linterエラーの確認とテスト実行で検証する
 - 情報が揃っている作業でユーザーに確認を求めない。判断に迷う場合のみ聞く
 - 方針に迷いが生じたら実装を止め、人間と方針を決め直す（ツールの計画のモード——Claude Code の plan mode 等——はその手段の1つ）
 
