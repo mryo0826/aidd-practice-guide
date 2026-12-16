@@ -55,8 +55,8 @@
 
 | 原則 | 出典 |
 |------|------|
-| 調査→方針→実装 | `01_ai-driven-dev-strategy.md` セクション3.1 |
-| トピック別セッション + Markdown外部記憶 | `01_ai-driven-dev-strategy.md` セクション3.2 |
-| クロスレビュー | `01_ai-driven-dev-strategy.md` セクション2 |
-| Token効率の優先順 | `02_mcp-and-tools-ecosystem.md` セクション3 |
-| MCP最小化 | `02_mcp-and-tools-ecosystem.md` セクション1 |
+| 調査→方針→実装 | `01_ai-driven-dev-strategy.md` 3.1節 |
+| トピック別セッション + Markdown外部記憶 | `01_ai-driven-dev-strategy.md` 3.2節 |
+| クロスレビュー | `01_ai-driven-dev-strategy.md` 2節 |
+| Token効率の優先順 | `02_mcp-and-tools-ecosystem.md` 3節 |
+| MCP最小化 | `02_mcp-and-tools-ecosystem.md` 1節 |
