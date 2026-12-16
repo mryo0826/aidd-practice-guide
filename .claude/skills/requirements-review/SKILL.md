@@ -6,7 +6,7 @@ description: 要件・仕様（作るものの状態＝WHAT）の壁打ちとレ
 # 要件・仕様（WHAT）の壁打ち・レビュー
 
 開発の前段「何を作るか（WHAT）」を、falsify 可能な粒度＋受入基準（AC）付きで固める。
-**実装・コード・アーキテクチャ実装のレビューは対象外**（それは Claude Code に同梱の `/code-review`——出典は `05_templates-and-patterns.md` セクション1.3。本リポジトリの `.claude/skills/` には無い）。
+**実装・コード・アーキテクチャ実装のレビューは対象外**（それは Claude Code に同梱の `/code-review`——出典は `05_templates-and-patterns.md` 1.3節。本リポジトリの `.claude/skills/` には無い）。
 
 ## 前提思想
 
@@ -93,4 +93,4 @@ description: 要件・仕様（作るものの状態＝WHAT）の壁打ちとレ
 
 ---
 
-> **本ガイドでの出典（正本）:** 方法論は `06_requirements-spec-brainstorm.md`、確度ラベルと、指摘 ID＋状態列の規律は `01_ai-driven-dev-strategy.md` セクション2（指摘 ID のテンプレートは `05_templates-and-patterns.md` セクション1.5）。この Skill 単体で自足するよう方法論を蒸留してあり、実行時に上記ファイルへ依存しない。
+> **本ガイドでの出典（正本）:** 方法論は `06_requirements-spec-brainstorm.md`、確度ラベルと、指摘 ID＋状態列の規律は `01_ai-driven-dev-strategy.md` 2節（指摘 ID のテンプレートは `05_templates-and-patterns.md` 1.5節）。この Skill 単体で自足するよう方法論を蒸留してあり、実行時に上記ファイルへ依存しない。

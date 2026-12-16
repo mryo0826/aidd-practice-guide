@@ -7,7 +7,7 @@ description: Markdown で書く技術記事（Zenn・Qiita・dev.to 等）の構
 
 技術記事を「主張の集合」として扱い、各主張を **falsify 可能な粒度＋裏取り境界** で固める。
 記事の価値は網羅ではなく、**書き手の判断（メタ認知・クリティカルシンキング）が読み取れること**に置く（このガイドの立脚点の自己適用）。
-**要件・仕様（WHAT）の壁打ちは対象外**（それは `requirements-review`）、**実装・コードのレビューも対象外**（それは Claude Code に同梱の `/code-review`——出典は `05_templates-and-patterns.md` セクション1.3）。
+**要件・仕様（WHAT）の壁打ちは対象外**（それは `requirements-review`）、**実装・コードのレビューも対象外**（それは Claude Code に同梱の `/code-review`——出典は `05_templates-and-patterns.md` 1.3節）。
 
 ## 前提思想
 
@@ -87,4 +87,4 @@ description: Markdown で書く技術記事（Zenn・Qiita・dev.to 等）の構
 
 ---
 
-> **本ガイドでの出典（正本）:** 二層読者と「発火が証拠として強い」立脚点は `docs/design-decisions.md` §6、引用を自己の実証として提示する誤りの実例は `docs/design-decisions.md` §4、確度ラベルと、指摘 ID＋状態列の規律は `01_ai-driven-dev-strategy.md` セクション2（指摘 ID のテンプレートは `05_templates-and-patterns.md` セクション1.5）。この Skill 単体で自足するよう方法論を蒸留してあり、実行時に上記ファイルへ依存しない。
+> **本ガイドでの出典（正本）:** 二層読者と「発火が証拠として強い」立脚点は `docs/design-decisions.md` 6節、引用を自己の実証として提示する誤りの実例は `docs/design-decisions.md` 4節、確度ラベルと、指摘 ID＋状態列の規律は `01_ai-driven-dev-strategy.md` 2節（指摘 ID のテンプレートは `05_templates-and-patterns.md` 1.5節）。この Skill 単体で自足するよう方法論を蒸留してあり、実行時に上記ファイルへ依存しない。

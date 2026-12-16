@@ -1,6 +1,6 @@
 # 04. 仕様駆動の重量選択（Spec Kit の使い分け）
 
-> **このファイルの責務:** 仕様駆動を「どの重量で回すか」の判断。3層モデル（What / How / 制約）、使い分けトリガー、そして重量級ツール Spec Kit を**主運用にしなかった判断**の記録（動かして評価した記録ではない——出自は §3）。テンプレート・構成例は `05_templates-and-patterns.md` を参照。
+> **このファイルの責務:** 仕様駆動を「どの重量で回すか」の判断。3層モデル（What / How / 制約）、使い分けトリガー、そして重量級ツール Spec Kit を**主運用にしなかった判断**の記録（動かして評価した記録ではない——出自は 3節）。テンプレート・構成例は `05_templates-and-patterns.md` を参照。
 
 ## 前提思想
 
@@ -26,7 +26,7 @@ How層（どう作るか）   → Agent Skills（タスクの実行手順）
 制約層（常に守る）    → CLAUDE.md（ユーザー／プロジェクトメモリ）
 ```
 
-> **methodology と content の分離:** この3層は「再利用可能な方法論（How = Agent Skills）」と「プロジェクト固有のcontent（What = 仕様）」を役割分離する構造でもある。方法論はプロジェクト横断で再利用し、固有contentは仕様側に置く（詳細は `03_agent-skills-knowhow.md` セクション2）。
+> **methodology と content の分離:** この3層は「再利用可能な方法論（How = Agent Skills）」と「プロジェクト固有のcontent（What = 仕様）」を役割分離する構造でもある。方法論はプロジェクト横断で再利用し、固有contentは仕様側に置く（詳細は `03_agent-skills-knowhow.md` 2節）。
 
 ### 1.2 比較マトリクス
 
@@ -47,12 +47,12 @@ How層（どう作るか）   → Agent Skills（タスクの実行手順）
 |------|------|------|
 | バグ修正・小改修（1〜2ファイル） | CLAUDE.md + Skills のみ | 仕様フローがoverkill |
 | 軽量変更（仕様を先に固定したい変更） | 仕様Markdown + Skills | Markdownに仕様を書いてAIに渡す。要件が明確なら十分 |
-| 論点が複数ある変更 / 中〜大規模変更 | Spec Kit フルフロー | Specify から Converge までの流れ（§4）の価値が出る |
+| 論点が複数ある変更 / 中〜大規模変更 | Spec Kit フルフロー | Specify から Converge までの流れ（4節）の価値が出る |
 | 大規模リファクタリング | Spec Kit + Constitution見直し | アーキテクチャ変更をConstitutionで制御しつつ実施 |
 
-> ⚠️ **Spec Kit の2行は、動かさずに定義した推奨である `[Assumption]`**（出自は §3）。
+> ⚠️ **Spec Kit の2行は、動かさずに定義した推奨である `[Assumption]`**（出自は 3節）。
 
-> **補足:** 「仕様Markdown + Skills」は新機能に限定されない。簡易な仕様変更のように要件が明確・単純だが仕様を先に書きたい変更にも有効（適用例は `02_mcp-and-tools-ecosystem.md` セクション1.3）。
+> **補足:** 「仕様Markdown + Skills」は新機能に限定されない。簡易な仕様変更のように要件が明確・単純だが仕様を先に書きたい変更にも有効（適用例は `02_mcp-and-tools-ecosystem.md` 1.3節）。
 
 ---
 
@@ -60,10 +60,10 @@ How層（どう作るか）   → Agent Skills（タスクの実行手順）
 
 Spec Kit は GitHub 公式の仕様駆動開発（SDD: Spec-Driven Development）ツールキット（MIT License）。仕様→計画→タスク→実装のワークフローを、エージェントから呼ぶコマンド（Claude Code では Skill）で提供する。**現状は主運用に採用していない。**
 
-> **出自 `[Assumption]`（著者の記憶。当時の記録は残っていない）:** 本節は、Spec Kit を動かして評価した記録ではない。**2025-12 頃の情報を前提に、2026-03 の本ガイドのごく初期のプロトタイプで、動かさずに当時のモデル（Opus 4.8 前後）の学習知識を元に定義した**判断である。2026-10-23 に別系統の生成AI のクロスレビュー（`01` §2 の段階3）で §4 の陳腐化が見つかり、Spec Kit `v1.2.3` で `specify init` だけを実測した。**フルフローは今も動かしていない。**
+> **出自 `[Assumption]`（著者の記憶。当時の記録は残っていない）:** 本節は、Spec Kit を動かして評価した記録ではない。**2025-12 頃の情報を前提に、2026-03 の本ガイドのごく初期のプロトタイプで、動かさずに当時のモデル（Opus 4.8 前後）の学習知識を元に定義した**判断である。2026-10-23 に別系統の生成AI のクロスレビュー（`01` 2節の段階3）で 4節の陳腐化が見つかり、Spec Kit `v1.2.3` で `specify init` だけを実測した。**フルフローは今も動かしていない。**
 
 **採用しなかった理由**（いずれも動かして確かめた物ではない）:
-- **対象タスクの規模が合わなかった `[Assumption]`:** 要件が明確で小〜中規模の変更は `仕様Markdown + Skills` で完結し、Spec Kit フルフローは不要だった（`02_mcp-and-tools-ecosystem.md` セクション1.3 の適用例）。
+- **対象タスクの規模が合わなかった `[Assumption]`:** 要件が明確で小〜中規模の変更は `仕様Markdown + Skills` で完結し、Spec Kit フルフローは不要だった（`02_mcp-and-tools-ecosystem.md` 1.3節の適用例）。
 - **学習・初期コスト `[Assumption]`:** Constitution 設計やフェーズ運用に初期コストがかかり、軽量タスクでは投資対効果が出にくい。
 - **Token効率 `[Assumption]`:** 機能毎の仕様ファイル（`specs/<NNN-name>/` の spec・plan・tasks）は、実装フェーズで大量に消費しうる。加えて、CLI のプロセスは常駐しないが、Claude Code 向けには `/speckit-*` の Skill が入り、既定ではその説明文が Skill 一覧の予算を消費する `[Fact]`（公式の [Claude Code の連携の説明](https://github.github.io/spec-kit/integrations/claude.html)。初期化の時に `--integration-options="--no-model-invocation"` を付けると、中核のコマンドの Skill は人間が呼ぶ時だけ動き、説明文が文脈から外れる）。
 
@@ -94,12 +94,12 @@ uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@vX
 specify init --here --force --integration claude --script sh
 ```
 
-- **Token を抑えるなら、`--integration-options="--no-model-invocation"` を付けられる**（中核のコマンドの Skill の説明文を文脈から外す——§3 の Token効率）。
+- **Token を抑えるなら、`--integration-options="--no-model-invocation"` を付けられる**（中核のコマンドの Skill の説明文を文脈から外す——3節の Token効率）。
 - **空でないディレクトリには `--force` が要る**（合流の確認）。公式は、先に既存の変更を commit するかバックアップを取ることを求めている。
 - **初期化すると、`.specify/`（memory・scripts・templates 等）と、Claude Code 用の Skill（`.claude/skills/speckit-<command>/`）が追加される。** 既存の `CLAUDE.md`・`.gitignore` は書き換えなかった `[Fact]`（2026-10-23 の実測。他の既存ファイルは確かめていない）。機能毎の成果物は、リポジトリ直下の `specs/<NNN-name>/`（spec.md・plan.md・tasks.md）に置かれる。
 - **Claude Code では `/speckit-specify` のようにハイフンで呼ぶ。** 公式の references はドット形（`/speckit.specify`）で書かれている（公式の [Command Invocation](https://github.github.io/spec-kit/integrations/cli.html#command-invocation)）。下の表は Claude Code の呼び名で書く。
 
-**コマンドと2つの流れ:** 公式の [Quick Start](https://github.github.io/spec-kit/quickstart.html) は、小さめの機能向けの「短い流れ」と、本番の機能向けの「全部の流れ」を分けている——**§2 の重量の選び分けと同じ軸が、Spec Kit の中にもある。**
+**コマンドと2つの流れ:** 公式の [Quick Start](https://github.github.io/spec-kit/quickstart.html) は、小さめの機能向けの「短い流れ」と、本番の機能向けの「全部の流れ」を分けている——**2節の重量の選び分けと同じ軸が、Spec Kit の中にもある。**
 
 | コマンド | 役割 | 短い流れ | 全部の流れ |
 |---------|------|:---:|:---:|

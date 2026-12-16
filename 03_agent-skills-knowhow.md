@@ -3,7 +3,7 @@
 ## 1. Agent Skillsとは
 
 Claude Code に特定のタスクの実行方法を教えるMarkdownファイル（`SKILL.md`）。
-`[Fact]` モデルが各 Skill の `description` を意味的に照合し、関連すると判断したときに**自ら呼び出す**（受動的な「自動検出」ではなくモデル駆動の起動判断。`description` の精度が発火の可否を左右する ＝ セクション3.1）。
+`[Fact]` モデルが各 Skill の `description` を意味的に照合し、関連すると判断したときに**自ら呼び出す**（受動的な「自動検出」ではなくモデル駆動の起動判断。`description` の精度が発火の可否を左右する ＝ 3.1節）。
 
 ### 保存場所と使い分け
 
@@ -45,7 +45,7 @@ Claude Code に特定のタスクの実行方法を教えるMarkdownファイル
 
 > **タスク文脈の渡し方:** Claude Code には、ファイルのパターンに応じてルールを読み込む仕組み（`.claude/rules/` の `paths` frontmatter）があるが、本ガイドの実践では使っていない。タスク固有文脈は、ファイル名を伝えて読ませるか（`@` 参照は要らない——AI が自分で読む）、対象ディレクトリ配下に置いた `CLAUDE.md`（そのディレクトリで作業する間ロードされる）で与える。
 
-> 詳細な設計指針とライフサイクルは `05_templates-and-patterns.md` のセクション2.2、frontmatter の例は同じファイルのセクション1.1 を参照。
+> 詳細な設計指針とライフサイクルは `05_templates-and-patterns.md` の2.2節、frontmatter の例は同じファイルの1.1節を参照。
 
 **教訓・気づきの扱い方（一時メモ → メモリ昇格パターン）:**
 
@@ -108,7 +108,7 @@ description: Gitのヘルパー
 | 段階的開示 | 必須情報→SKILL.md、詳細→reference.md |
 | 参照は1階層まで | SKILL.md → reference.md は可。reference.md → detail.md は避ける |
 
-> **出典 `[Fact]`:** 「500行以内」「参照は1階層まで」と、§4 の「スクリプトの利点」の3点は、Anthropic の公式の [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md) に同じ記述が有る（確認日 2026-10-23）。「簡潔さ最優先」も同じページの「Concise is key」と「Default assumption: Claude is already very smart」に有る（確認日 2026-11-05）。
+> **出典 `[Fact]`:** 「500行以内」「参照は1階層まで」と、4節の「スクリプトの利点」の3点は、Anthropic の公式の [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md) に同じ記述が有る（確認日 2026-10-23）。「簡潔さ最優先」も同じページの「Concise is key」と「Default assumption: Claude is already very smart」に有る（確認日 2026-11-05）。
 
 ### 3.3 設計パターン
 
@@ -132,7 +132,7 @@ skill-name/
     └── validate.py
 ```
 
-スクリプトの利点（出典は §3.2 の注記）:
+スクリプトの利点（出典は 3.2節の注記）:
 - 生成コードより信頼性が高い
 - Token節約（コンテキストにコードを含めなくて済む）
 - 実行結果の一貫性を担保
