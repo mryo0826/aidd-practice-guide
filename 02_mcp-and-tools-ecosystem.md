@@ -116,7 +116,7 @@ Agent Skills + CLI:
 
 > **📝 判断フロー実例：LSP（Language Server Protocol）ベースMCP（serena等）の見送り:**
 >
-> Markdown中心でコードを持たないリポジトリ（ドキュメント／プロンプト集など）での判断:
+> Markdown中心でコードを持たないリポジトリ（ドキュメント/プロンプト集など）での判断:
 > - **判断フロー適用**: 「CLI版はあるか？」以前に、そもそもMCP固有機能（serenaのLSPベースのシンボル検索・参照追跡・セマンティック編集）の**対象（シンボル・参照）が存在しない**
 > - **選択**: LSPベースMCPを導入しない。内蔵の Read/Grep/Glob/Edit で過不足ない
 > - **根拠**: MCPを足すとプロセス・per-machine依存・ツール定義のTokenだけが増え、「Token削減優先」と逆行する

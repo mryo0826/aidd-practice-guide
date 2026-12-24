@@ -20,10 +20,10 @@
 
 ```
 What層（何を作るか）  → 仕様で固定する層
-  ├─ 軽量: 仕様Markdown（要件が明確／論点が少ない）
-  └─ 重量: Spec Kit（論点が多い／中〜大規模）
+  ├─ 軽量: 仕様Markdown（要件が明確 / 論点が少ない）
+  └─ 重量: Spec Kit（論点が多い / 中〜大規模）
 How層（どう作るか）   → Agent Skills（タスクの実行手順）
-制約層（常に守る）    → CLAUDE.md（ユーザー／プロジェクトメモリ）
+制約層（常に守る）    → CLAUDE.md（ユーザー/プロジェクトメモリ）
 ```
 
 > **methodology と content の分離:** この3層は「再利用可能な方法論（How = Agent Skills）」と「プロジェクト固有のcontent（What = 仕様）」を役割分離する構造でもある。方法論はプロジェクト横断で再利用し、固有contentは仕様側に置く（詳細は `03_agent-skills-knowhow.md` 2節）。
@@ -68,7 +68,7 @@ Spec Kit は GitHub 公式の仕様駆動開発（SDD: Spec-Driven Development�
 - **Token効率 `[Assumption]`:** 機能毎の仕様ファイル（`specs/<NNN-name>/` の spec・plan・tasks）は、実装フェーズで大量に消費しうる。加えて、CLI のプロセスは常駐しないが、Claude Code 向けには `/speckit-*` の Skill が入り、既定ではその説明文が Skill 一覧の予算を消費する `[Fact]`（公式の [Claude Code の連携の説明](https://github.github.io/spec-kit/integrations/claude.html)。初期化の時に `--integration-options="--no-model-invocation"` を付けると、中核のコマンドの Skill は人間が呼ぶ時だけ動き、説明文が文脈から外れる）。
 
 **Spec Kit が割に合う条件（採用を再検討すべき場面）:**
-- 論点が多い／中〜大規模の機能追加
+- 論点が多い / 中〜大規模の機能追加
 - 複数の技術スタックで並行実装を試す（Creative Exploration）
 - 既存コードベースで破壊的変更のガードレール（Constitution）を明示的に効かせたい
 
